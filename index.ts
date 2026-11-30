@@ -7,7 +7,7 @@ import v1RouterRecords from "./src/v1/routesRecords";
 import v1apiKey from "./src/v1/apiKey";
 import { swaggerDocs } from "./src/v1/swagger/swagger";
 import cors from "cors";
-import { connectDB } from "./src/database/oracle";
+import { connectNeo4j } from "./src/database/neo4j";
 
 const app: Express = express();
 app.use(cors());
@@ -24,5 +24,11 @@ app.use("/api/v1/apiKey", v1apiKey);
 // Swagger Documentation
 swaggerDocs(app, env.port);
 
-connectDB();
-app.listen(env.port, () => console.log(`Servidor en el puerto ${env.port}`));
+connectNeo4j()
+  .then(() => {
+    app.listen(env.port, () => console.log(`Servidor en el puerto ${env.port}`));
+  })
+  .catch((error) => {
+    console.error("Error al conectar con Neo4j:", error);
+    process.exit(1);
+  });

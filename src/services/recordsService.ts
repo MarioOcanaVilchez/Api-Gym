@@ -4,10 +4,9 @@ import {
   createRecord,
   updateRecord,
   deleteRecord as eliminarRecord
-} from "../database/oracle";
+} from "../database/neo4j";
 import { WorkoutRecord } from "../types/workout";
 import { toHttpError } from "../utils/httpError";
-import { v4 as uuid } from "uuid";
 
 export async function getAllRecords() {
   return await getRecords();
@@ -23,8 +22,6 @@ export async function getRecord(id: string) {
 
 export async function postRecord(record: WorkoutRecord) {
   try {
-    const id: string = uuid();
-    record.id = id;
     if (record.memberId != null) record.member = `/api/v1/members/${record.memberId}`;
     return await createRecord(record);
   } catch (error) {

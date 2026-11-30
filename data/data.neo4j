@@ -1,0 +1,257 @@
+// Opcional (ejecutar aparte antes de cargar si quieres limpiar la BD):
+// MATCH (n) DETACH DELETE n
+
+// 1. Crear Equipamiento único
+MERGE (eqBarbell:Equipment {name: "barbell"})
+MERGE (eqRope:Equipment {name: "rope"})
+MERGE (eqKettlebell:Equipment {name: "kettlebell"})
+MERGE (eqPullupBar:Equipment {name: "pull-up bar"})
+MERGE (eqBox:Equipment {name: "box"})
+MERGE (eqRower:Equipment {name: "rowing machine"})
+MERGE (eqDumbbell:Equipment {name: "dumbbells"})
+MERGE (eqMedBall:Equipment {name: "medicine ball"})
+
+// 2. Crear Ejercicios base únicos
+MERGE (exDeadlift:Exercise {name: "deadlifts"})
+MERGE (exPushup:Exercise {name: "hand-release push-ups"})
+MERGE (exClean:Exercise {name: "hang power cleans"})
+MERGE (exJerk:Exercise {name: "push jerks"})
+MERGE (exRopeClimb:Exercise {name: "rope climbs, 15 ft"})
+MERGE (exThruster:Exercise {name: "thrusters"})
+MERGE (exPullup:Exercise {name: "pull-ups"})
+MERGE (exAirSquat:Exercise {name: "air squats"})
+MERGE (exKbSwing:Exercise {name: "kettlebell swings"})
+MERGE (exBoxJump:Exercise {name: "box jumps"})
+MERGE (exRow:Exercise {name: "rowing"})
+MERGE (exRun:Exercise {name: "running"})
+MERGE (exWallBall:Exercise {name: "wall balls"})
+MERGE (exCleanAndJerk:Exercise {name: "clean and jerks"})
+MERGE (exBurpee:Exercise {name: "burpees"})
+MERGE (exDbSnatch:Exercise {name: "dumbbell snatches"})
+
+// 3. Crear Workouts (12 workouts, sin propiedad id)
+MERGE (w1:Workout {name: "Dead Push-Ups"})
+SET w1.mode = "AMRAP 10", w1.createdAt = "2022-01-25", w1.updatedAt = "2022-03-10", w1.trainerTips = ["Deadlifts are meant to be light", "Keep a steady pace"]
+
+MERGE (w2:Workout {name: "Heavy DT"})
+SET w2.mode = "For Time", w2.createdAt = "2021-11-20", w2.updatedAt = "2021-11-20", w2.trainerTips = ["Heavy DT: 5 rounds for time", "RX Weights: 205lb/145lb"]
+
+MERGE (w3:Workout {name: "Tommy VI"})
+SET w3.mode = "For Time", w3.createdAt = "2022-04-20", w3.updatedAt = "2022-04-20", w3.trainerTips = ["RX Weights: 115lb/75lb", "Split the 21 thrusters as needed"]
+
+MERGE (w4:Workout {name: "Fran"})
+SET w4.mode = "For Time", w4.createdAt = "2022-05-12", w4.updatedAt = "2022-05-12", w4.trainerTips = ["21-15-9 sprint pace", "Keep transitions under 3 seconds"]
+
+MERGE (w5:Workout {name: "Cindy"})
+SET w5.mode = "AMRAP 20", w5.createdAt = "2022-06-01", w5.updatedAt = "2022-06-01", w5.trainerTips = ["Aim for 1 round per minute", "Don't burn out on push-ups early"]
+
+MERGE (w6:Workout {name: "Murph"})
+SET w6.mode = "For Time", w6.createdAt = "2022-07-04", w6.updatedAt = "2022-07-04", w6.trainerTips = ["Partition into 20 rounds of 5-10-15", "Pace the first mile"]
+
+MERGE (w7:Workout {name: "Helen"})
+SET w7.mode = "For Time", w7.createdAt = "2022-08-15", w7.updatedAt = "2022-08-15", w7.trainerTips = ["3 rounds for time", "Try to keep kettlebell swings unbroken"]
+
+MERGE (w8:Workout {name: "Grace"})
+SET w8.mode = "For Time", w8.createdAt = "2022-09-10", w8.updatedAt = "2022-09-10", w8.trainerTips = ["30 clean and jerks for time", "Fast singles work best"]
+
+MERGE (w9:Workout {name: "Engine Builder"})
+SET w9.mode = "AMRAP 15", w9.createdAt = "2023-01-18", w9.updatedAt = "2023-01-18", w9.trainerTips = ["Breathe steadily on the rower", "Step down from box jumps to save calves"]
+
+MERGE (w10:Workout {name: "Dumbbell Burn"})
+SET w10.mode = "EMOM 12", w10.createdAt = "2023-02-05", w10.updatedAt = "2023-02-05", w10.trainerTips = ["Alternate arms every rep", "Keep your core braced on wall balls"]
+
+MERGE (w11:Workout {name: "Barbell Complex"})
+SET w11.mode = "EMOM 16", w11.createdAt = "2023-03-14", w11.updatedAt = "2023-03-14", w11.trainerTips = ["Do not drop the bar mid-complex", "Focus on explosive hip extension"]
+
+MERGE (w12:Workout {name: "Metcon Chaos"})
+SET w12.mode = "AMRAP 20", w12.createdAt = "2023-04-22", w12.updatedAt = "2023-04-22", w12.trainerTips = ["Stay smooth on burpees", "Break wall balls into sets of 10"]
+
+// 4. Conectar Workouts con su Equipamiento
+MERGE (w1)-[:REQUIRES]->(eqBarbell)
+MERGE (w2)-[:REQUIRES]->(eqBarbell)
+MERGE (w2)-[:REQUIRES]->(eqRope)
+MERGE (w3)-[:REQUIRES]->(eqBarbell)
+MERGE (w3)-[:REQUIRES]->(eqRope)
+MERGE (w4)-[:REQUIRES]->(eqBarbell)
+MERGE (w4)-[:REQUIRES]->(eqPullupBar)
+MERGE (w5)-[:REQUIRES]->(eqPullupBar)
+MERGE (w6)-[:REQUIRES]->(eqPullupBar)
+MERGE (w7)-[:REQUIRES]->(eqKettlebell)
+MERGE (w7)-[:REQUIRES]->(eqPullupBar)
+MERGE (w8)-[:REQUIRES]->(eqBarbell)
+MERGE (w9)-[:REQUIRES]->(eqRower)
+MERGE (w9)-[:REQUIRES]->(eqBox)
+MERGE (w10)-[:REQUIRES]->(eqDumbbell)
+MERGE (w10)-[:REQUIRES]->(eqMedBall)
+MERGE (w11)-[:REQUIRES]->(eqBarbell)
+MERGE (w11)-[:REQUIRES]->(eqBox)
+MERGE (w12)-[:REQUIRES]->(eqRower)
+MERGE (w12)-[:REQUIRES]->(eqMedBall)
+MERGE (w12)-[:REQUIRES]->(eqKettlebell)
+
+// 5. Conectar Workouts con sus Ejercicios (guardando las reps en la flecha)
+MERGE (w1)-[:INCLUDES {reps: 15}]->(exDeadlift)
+MERGE (w1)-[:INCLUDES {reps: 15}]->(exPushup)
+
+MERGE (w2)-[:INCLUDES {reps: 12}]->(exDeadlift)
+MERGE (w2)-[:INCLUDES {reps: 9}]->(exClean)
+MERGE (w2)-[:INCLUDES {reps: 6}]->(exJerk)
+
+MERGE (w3)-[:INCLUDES {reps: "12-9-6"}]->(exRopeClimb)
+MERGE (w3)-[:INCLUDES {reps: "21-15-9"}]->(exThruster)
+
+MERGE (w4)-[:INCLUDES {reps: "21-15-9"}]->(exThruster)
+MERGE (w4)-[:INCLUDES {reps: "21-15-9"}]->(exPullup)
+
+MERGE (w5)-[:INCLUDES {reps: 5}]->(exPullup)
+MERGE (w5)-[:INCLUDES {reps: 10}]->(exPushup)
+MERGE (w5)-[:INCLUDES {reps: 15}]->(exAirSquat)
+
+MERGE (w6)-[:INCLUDES {reps: "2 miles"}]->(exRun)
+MERGE (w6)-[:INCLUDES {reps: 100}]->(exPullup)
+MERGE (w6)-[:INCLUDES {reps: 200}]->(exPushup)
+MERGE (w6)-[:INCLUDES {reps: 300}]->(exAirSquat)
+
+MERGE (w7)-[:INCLUDES {reps: "3x400m"}]->(exRun)
+MERGE (w7)-[:INCLUDES {reps: 21}]->(exKbSwing)
+MERGE (w7)-[:INCLUDES {reps: 12}]->(exPullup)
+
+MERGE (w8)-[:INCLUDES {reps: 30}]->(exCleanAndJerk)
+
+MERGE (w9)-[:INCLUDES {reps: "500m"}]->(exRow)
+MERGE (w9)-[:INCLUDES {reps: 15}]->(exBoxJump)
+MERGE (w9)-[:INCLUDES {reps: 10}]->(exBurpee)
+
+MERGE (w10)-[:INCLUDES {reps: 12}]->(exDbSnatch)
+MERGE (w10)-[:INCLUDES {reps: 15}]->(exWallBall)
+MERGE (w10)-[:INCLUDES {reps: 10}]->(exBurpee)
+
+MERGE (w11)-[:INCLUDES {reps: 5}]->(exDeadlift)
+MERGE (w11)-[:INCLUDES {reps: 5}]->(exClean)
+MERGE (w11)-[:INCLUDES {reps: 5}]->(exJerk)
+MERGE (w11)-[:INCLUDES {reps: 10}]->(exBoxJump)
+
+MERGE (w12)-[:INCLUDES {reps: "400m"}]->(exRow)
+MERGE (w12)-[:INCLUDES {reps: 20}]->(exWallBall)
+MERGE (w12)-[:INCLUDES {reps: 15}]->(exKbSwing)
+MERGE (w12)-[:INCLUDES {reps: 10}]->(exBurpee)
+
+// 6. Crear Miembros (15 miembros, sin propiedad id)
+MERGE (m1:Member {email: "jason@mail.com"})
+SET m1.name = "Jason Miller", m1.gender = "male", m1.dateOfBirth = "23/04/1990", m1.password = "$2b$10$0000000000000000000000.fakehashparaejemplo0000000000000000"
+
+MERGE (m2:Member {email: "lisa@mail.com"})
+SET m2.name = "Lisa Jenkins", m2.gender = "female", m2.dateOfBirth = "09/12/1998", m2.password = "$2b$10$0000000000000000000000.fakehashparaejemplo0000000000000000"
+
+MERGE (m3:Member {email: "carlos@mail.com"})
+SET m3.name = "Carlos Ruiz", m3.gender = "male", m3.dateOfBirth = "15/07/1994", m3.password = "$2b$10$0000000000000000000000.fakehashparaejemplo0000000000000000"
+
+MERGE (m4:Member {email: "elena@mail.com"})
+SET m4.name = "Elena Navarro", m4.gender = "female", m4.dateOfBirth = "02/03/1996", m4.password = "$2b$10$0000000000000000000000.fakehashparaejemplo0000000000000000"
+
+MERGE (m5:Member {email: "marcus@mail.com"})
+SET m5.name = "Marcus Vance", m5.gender = "male", m5.dateOfBirth = "30/11/1988", m5.password = "$2b$10$0000000000000000000000.fakehashparaejemplo0000000000000000"
+
+MERGE (m6:Member {email: "sofia@mail.com"})
+SET m6.name = "Sofia Morales", m6.gender = "female", m6.dateOfBirth = "19/05/2001", m6.password = "$2b$10$0000000000000000000000.fakehashparaejemplo0000000000000000"
+
+MERGE (m7:Member {email: "david@mail.com"})
+SET m7.name = "David Torres", m7.gender = "male", m7.dateOfBirth = "11/09/1999", m7.password = "$2b$10$0000000000000000000000.fakehashparaejemplo0000000000000000"
+
+MERGE (m8:Member {email: "ana@mail.com"})
+SET m8.name = "Ana Beltran", m8.gender = "female", m8.dateOfBirth = "27/01/1992", m8.password = "$2b$10$0000000000000000000000.fakehashparaejemplo0000000000000000"
+
+MERGE (m9:Member {email: "lucas@mail.com"})
+SET m9.name = "Lucas Fernandez", m9.gender = "male", m9.dateOfBirth = "08/08/1995", m9.password = "$2b$10$0000000000000000000000.fakehashparaejemplo0000000000000000"
+
+MERGE (m10:Member {email: "paula@mail.com"})
+SET m10.name = "Paula Gomez", m10.gender = "female", m10.dateOfBirth = "14/02/1997", m10.password = "$2b$10$0000000000000000000000.fakehashparaejemplo0000000000000000"
+
+MERGE (m11:Member {email: "hugo@mail.com"})
+SET m11.name = "Hugo Sanchez", m11.gender = "male", m11.dateOfBirth = "03/10/1991", m11.password = "$2b$10$0000000000000000000000.fakehashparaejemplo0000000000000000"
+
+MERGE (m12:Member {email: "marta@mail.com"})
+SET m12.name = "Marta Diaz", m12.gender = "female", m12.dateOfBirth = "21/06/2000", m12.password = "$2b$10$0000000000000000000000.fakehashparaejemplo0000000000000000"
+
+MERGE (m13:Member {email: "diego@mail.com"})
+SET m13.name = "Diego Castro", m13.gender = "male", m13.dateOfBirth = "17/04/1989", m13.password = "$2b$10$0000000000000000000000.fakehashparaejemplo0000000000000000"
+
+MERGE (m14:Member {email: "carmen@mail.com"})
+SET m14.name = "Carmen Ortega", m14.gender = "female", m14.dateOfBirth = "05/11/1993", m14.password = "$2b$10$0000000000000000000000.fakehashparaejemplo0000000000000000"
+
+MERGE (m15:Member {email: "ivan@mail.com"})
+SET m15.name = "Ivan Romero", m15.gender = "male", m15.dateOfBirth = "29/07/1996", m15.password = "$2b$10$0000000000000000000000.fakehashparaejemplo0000000000000000"
+
+// 7. Crear los Records como RELACIONES :RECORD entre Member y Workout (sin propiedad id)
+MERGE (m1)-[:RECORD {record: "160 reps"}]->(w3)
+MERGE (m1)-[:RECORD {record: "13:45"}]->(w2)
+MERGE (m1)-[:RECORD {record: "03:12"}]->(w4)
+MERGE (m1)-[:RECORD {record: "02:58"}]->(w8)
+
+MERGE (m2)-[:RECORD {record: "230 reps"}]->(w1)
+MERGE (m2)-[:RECORD {record: "04:45"}]->(w4)
+MERGE (m2)-[:RECORD {record: "18 rounds"}]->(w5)
+MERGE (m2)-[:RECORD {record: "09:40"}]->(w7)
+
+MERGE (m3)-[:RECORD {record: "12:50"}]->(w2)
+MERGE (m3)-[:RECORD {record: "02:55"}]->(w4)
+MERGE (m3)-[:RECORD {record: "39:10"}]->(w6)
+MERGE (m3)-[:RECORD {record: "02:40"}]->(w8)
+MERGE (m3)-[:RECORD {record: "16 rounds"}]->(w11)
+
+MERGE (m4)-[:RECORD {record: "19 rounds"}]->(w5)
+MERGE (m4)-[:RECORD {record: "09:15"}]->(w7)
+MERGE (m4)-[:RECORD {record: "5 rounds + 20"}]->(w9)
+MERGE (m4)-[:RECORD {record: "05:10"}]->(w4)
+
+MERGE (m5)-[:RECORD {record: "175 reps"}]->(w3)
+MERGE (m5)-[:RECORD {record: "36:45"}]->(w6)
+MERGE (m5)-[:RECORD {record: "08:30"}]->(w7)
+MERGE (m5)-[:RECORD {record: "02:32"}]->(w8)
+
+MERGE (m6)-[:RECORD {record: "195 reps"}]->(w1)
+MERGE (m6)-[:RECORD {record: "14 rounds"}]->(w5)
+MERGE (m6)-[:RECORD {record: "12 rounds"}]->(w10)
+
+MERGE (m7)-[:RECORD {record: "180 reps"}]->(w1)
+MERGE (m7)-[:RECORD {record: "4 rounds + 10"}]->(w9)
+MERGE (m7)-[:RECORD {record: "11 rounds"}]->(w10)
+MERGE (m7)-[:RECORD {record: "6 rounds"}]->(w12)
+
+MERGE (m8)-[:RECORD {record: "09:05"}]->(w7)
+MERGE (m8)-[:RECORD {record: "6 rounds"}]->(w9)
+MERGE (m8)-[:RECORD {record: "03:40"}]->(w8)
+MERGE (m8)-[:RECORD {record: "12 rounds"}]->(w10)
+
+MERGE (m9)-[:RECORD {record: "215 reps"}]->(w1)
+MERGE (m9)-[:RECORD {record: "14:10"}]->(w2)
+MERGE (m9)-[:RECORD {record: "16 rounds"}]->(w11)
+MERGE (m9)-[:RECORD {record: "03:25"}]->(w4)
+
+MERGE (m10)-[:RECORD {record: "20 rounds"}]->(w5)
+MERGE (m10)-[:RECORD {record: "44:20"}]->(w6)
+MERGE (m10)-[:RECORD {record: "09:30"}]->(w7)
+
+MERGE (m11)-[:RECORD {record: "150 reps"}]->(w3)
+MERGE (m11)-[:RECORD {record: "03:05"}]->(w8)
+MERGE (m11)-[:RECORD {record: "15 rounds"}]->(w11)
+MERGE (m11)-[:RECORD {record: "7 rounds"}]->(w12)
+
+MERGE (m12)-[:RECORD {record: "205 reps"}]->(w1)
+MERGE (m12)-[:RECORD {record: "5 rounds + 15"}]->(w9)
+MERGE (m12)-[:RECORD {record: "12 rounds"}]->(w10)
+MERGE (m12)-[:RECORD {record: "6 rounds + 12"}]->(w12)
+
+MERGE (m13)-[:RECORD {record: "13:20"}]->(w2)
+MERGE (m13)-[:RECORD {record: "165 reps"}]->(w3)
+MERGE (m13)-[:RECORD {record: "41:05"}]->(w6)
+
+MERGE (m14)-[:RECORD {record: "17 rounds"}]->(w5)
+MERGE (m14)-[:RECORD {record: "04:55"}]->(w4)
+MERGE (m14)-[:RECORD {record: "09:50"}]->(w7)
+MERGE (m14)-[:RECORD {record: "6 rounds + 5"}]->(w12)
+
+MERGE (m15)-[:RECORD {record: "240 reps"}]->(w1)
+MERGE (m15)-[:RECORD {record: "14:00"}]->(w2)
+MERGE (m15)-[:RECORD {record: "16 rounds"}]->(w11)
+MERGE (m15)-[:RECORD {record: "5 rounds"}]->(w9)

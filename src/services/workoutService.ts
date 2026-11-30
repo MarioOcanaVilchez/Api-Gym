@@ -1,7 +1,7 @@
 import { FiltrosWorkout, Workout } from "../types/workout";
 import {v4 as uuid} from "uuid";
 import { toHttpError } from "../utils/httpError";
-import { getWorkouts, getWorkout as getWorkoutBD, createWorkout, updateWorkout, deleteWorkout as eliminarWorkout } from "../database/oracle";
+import { createWorkout, getWorkout as getWorkoutBD, getWorkouts, updateWorkout,deleteWorkout as eliminarWorkout } from "../database/neo4j";
 
 export async function getAllWorkouts(){
     return await getWorkouts();
@@ -17,20 +17,16 @@ export async function getWorkout(id:string){
 
 export async function postWorkout(workout:Workout){
     try{
-    const id:string = uuid();
-    const fechaCreacion = Date.now();
-    const fechaActualizacion = Date.now();
-    workout.id = id;
-    workout.createdAt = fechaCreacion.toString();
-    workout.updatedAt = fechaActualizacion.toString();
+    workout.createdAt = new Date().toISOString().slice(0, 10);
+    workout.updatedAt = new Date().toISOString().slice(0, 10);
     return await createWorkout(workout);
     }catch(error){
         throw toHttpError(error);
     }
 }
-export async function patchWorkout(workout:Workout):Promise<Workout | undefined | boolean>{
+export async function patchWorkout(workout:Workout):Promise<Workout | null | undefined | boolean>{
     try{
-    workout.updatedAt = Date.now().toString();
+    workout.updatedAt = new Date().toISOString().slice(0, 10);
     let workoutAnt:Workout | null= await getWorkout(workout.id)!;
     if (workoutAnt == null) return false;
     if(workout.equipment == null) workout.equipment = workoutAnt!.equipment;

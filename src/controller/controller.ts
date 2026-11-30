@@ -2,7 +2,7 @@ import type{Express,Request,Response} from "express";
 import * as workoutService from "../services/workoutService.ts";
 import * as memberService from "../services/memberService.ts";
 import * as recordService from "../services/recordsService.ts";
-import type { FiltrosMember, FiltrosRecord, FiltrosWorkout, Miembro, Workout, WorkoutRecord } from "../types/workout.ts";
+import type { Buddy, FiltrosMember, FiltrosRecord, FiltrosWorkout, Miembro, recommendatedWorkout, Workout, WorkoutRecord } from "../types/workout.ts";
 
 /**
  * @swagger
@@ -242,7 +242,7 @@ export async function getAllWorkouts(request:Request,response:Response){
     if (filtros.name != undefined) workouts = workouts.filter((workout) => workout.name.includes(filtros.name));
     if (filtros.mode != undefined) workouts = workouts.filter((workout) => workout.mode.toLowerCase() == filtros.mode.toLowerCase());
     if (filtros.equipment != undefined ) workouts =  workouts.filter((workout) => workout.equipment.some((equipment) => equipment == filtros.equipment));
-    if (filtros.exercise != undefined) workouts =  workouts.filter((workout) => workout.exercises.some((exercise) => exercise.includes(filtros.exercise)));
+    if (filtros.exercise != undefined) workouts =  workouts.filter((workout) => workout.exercises.some((exercise) => exercise.name.includes(filtros.exercise)));
     if (filtros.limit != undefined){
     let limite = Number.parseInt(filtros.limit);
     if (limite <= 0){ 
@@ -440,7 +440,7 @@ export async function getWorkouts(request:Request,response:Response){
             data: workout
         });
     } else {
-        response.send({
+        response.status(404).send({
             status:404,
             data: 'Workout no encontrado'
         });
@@ -509,11 +509,63 @@ export async function getMember(request:Request,response:Response){
             data: member
         });
     } else {
-        response.send({
+        response.status(404).send({
             status:404,
             message: 'Miembro no existente'
         });
     }
+    }
+}
+
+
+export async function getMemberBuddy(request:Request,response:Response){
+    const {apiKey} = request.query;
+    const id = request.params.id;
+    let filtros:FiltrosMember = {apiKey} as FiltrosMember;
+    if (filtros.apiKey != 'mario') response.status(400).send({
+        status: 'fail',
+        data: 'no autorizado'
+        });
+    if (id == undefined){
+        response.status(400).send({
+            status: 'fail',
+            data: 'Bad request'
+        });
+    }else {
+        let buddys:Buddy[] | null = await memberService.getMemberbuddy(id.toString());
+        if (buddys != null){
+        response.send({
+            status:200,
+            data: buddys
+        });
+    } else {
+        response.status(404).send({
+            status:404,
+            message: 'Miembro no existente'
+        });
+    }
+    }
+}
+
+export async function getWorkoutRecomendation(request:Request,response:Response){
+    const {apiKey} = request.query;
+    const id = request.params.id;
+    let filtros:FiltrosMember = {apiKey} as FiltrosMember;
+    if (filtros.apiKey != 'mario') response.status(400).send({
+        status: 'fail',
+        data: 'no autorizado'
+        });
+    if (id == undefined){
+        response.status(400).send({
+            status: 'fail',
+            data: 'Bad request'
+        });
+    }else {
+        let recomendatedWorkouts:recommendatedWorkout[] | null = await memberService.getRecomendationWorkout(id.toString());
+        response.send({
+            status:200,
+            data: recomendatedWorkouts
+        });
     }
 }
 
@@ -577,7 +629,7 @@ export async function getRecord(request:Request,response:Response){
             data: record
         });
         } else {
-            response.send({
+            response.status(404).send({
                 status:404,
                 message: 'Record no existente'
             });

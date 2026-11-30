@@ -1,9 +1,14 @@
+export interface Exercise{
+    name:string,
+    reps?:number | string | null
+}
+
 export interface Workout{
     id:string,
     name:string,
     mode:string,
     equipment:string[],
-    exercises:string[],
+    exercises:Exercise[],
     createdAt:string,
     updatedAt:string,
     trainerTips:string[]
@@ -43,4 +48,19 @@ export interface FiltrosRecord{
 }
 export interface FiltrosMember{
     apiKey:string
+}
+
+export interface Buddy {
+    id: string;
+    name: string;
+    sharedExercises: string[];
+    affinityScore: number;
+}
+
+export interface recommendatedWorkout {
+    id: string;
+    workoutName: string;
+    mode: string;
+    matchingExercises: string[];
+    relevance: number;
 }
