@@ -1,6 +1,6 @@
 # 🏋️‍♂️ CrossFit WOD & Gym REST API
 
-API RESTful desarrollada con **Node.js**, **Express 5** y **TypeScript** para la gestión de entrenamientos (*Workouts / WODs*), miembros y récords de gimnasio, documentada con **Swagger (OpenAPI 3.0)**.
+API RESTful desarrollada con **Node.js**, **Express 5**, **TypeScript** y **Neo4j** como base de datos orientada a grafos para la gestión de entrenamientos (*Workouts / WODs*), miembros y récords de gimnasio, documentada con **Swagger (OpenAPI 3.0)**.
 
 ---
 
@@ -8,6 +8,7 @@ API RESTful desarrollada con **Node.js**, **Express 5** y **TypeScript** para la
 
 - **Runtime & Lenguaje:** Node.js + TypeScript (`tsx`)
 - **Framework Web:** Express 5
+- **Base de datos:** Neo4j (`neo4j-driver`)
 - **Documentación interactiva:** Swagger UI (`swagger-jsdoc` + `swagger-ui-express`)
 - **Rendimiento y Seguridad:** Caché en rutas con `apicache`, `cors` y `helmet`
 
